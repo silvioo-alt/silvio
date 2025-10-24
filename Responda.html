@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Primeiro código de Rocha</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 10px;
+      position: absolute;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Vai mandar PIX de 20 na conta do Silvio agora?</h1>
+
+  <button id="simBtn">Sim</button>
+  <button id="naoBtn">Não</button>
+
+  <script>
+    const simBtn = document.getElementById('simBtn');
+    const naoBtn = document.getElementById('naoBtn');
+
+    // Posiciona os botões inicialmente
+    simBtn.style.left = '40%';
+    simBtn.style.top = '50%';
+    naoBtn.style.left = '60%';
+    naoBtn.style.top = '50%';
+
+    // Ação ao clicar no "Sim"
+    simBtn.addEventListener('click', () => {
+      alert('É o PIX? Nada ainda 😅');
+    });
+
+    // Faz o "Não" fugir quando tentarem clicar
+    function moverNao() {
+      const maxX = window.innerWidth - naoBtn.offsetWidth;
+      const maxY = window.innerHeight - naoBtn.offsetHeight;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      naoBtn.style.left = randomX + 'px';
+      naoBtn.style.top = randomY + 'px';
+    }
+
+    // Eventos para desktop e celular
+    naoBtn.addEventListener('mouseover', moverNao);
+    naoBtn.addEventListener('touchstart', moverNao);
+  </script>
+
+</body>
+</html>
